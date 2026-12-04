@@ -473,6 +473,37 @@ body {
   margin: 0.7em 0;
 }
 
+/* Subtle centered figure card when a blockquote wraps an image + caption */
+.markdown-rendered blockquote:has(img) {
+  border: 1px solid var(--background-modifier-border);
+  border-left: 3px solid var(--blockquote-border-color);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 0.9em auto;
+  text-align: center;
+}
+
+.markdown-rendered blockquote:has(img) p {
+  margin: 0;
+  text-align: center;
+}
+
+.markdown-rendered blockquote:has(img) img {
+  display: block;
+  margin: 0 auto 8px auto;
+  border-radius: 8px;
+  max-width: 100%;
+  height: auto;
+}
+
+.markdown-rendered blockquote:has(img) em {
+  display: block;
+  text-align: center;
+  font-size: 0.88em;
+  line-height: 1.45;
+  margin-top: 6px;
+}
+
 /* Keep UI elements crisp in Inter */
 .workspace-leaf-content .view-header-title,
 .nav-files-container,
