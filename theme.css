@@ -1,0 +1,484 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Readr Sepia — Obsidian Theme
+   Light Mode: Darkish Obsidian UI (Desktop & iPad) + Warm Sepia Beige Note Page
+   Dark Mode:  Night-Viewing Charcoal + Crisp Crimson-Red Accents
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+body {
+  /* Fonts */
+  --font-text-theme: 'Literata', Georgia, 'Times New Roman', serif;
+  --font-editor-theme: 'Literata', Georgia, 'Times New Roman', serif;
+  --font-interface-theme: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-monospace-theme: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Tightened Reading Typography & Spacing */
+  --font-text-size: 17px;
+  --line-height-normal: 1.48;
+  --line-height-tight: 1.28;
+  --file-line-width: 680px;
+
+  /* Reduced Paragraph & List Gaps; Generous Top Heading Separation */
+  --p-spacing: 0.45em;
+  --p-spacing-empty: 0.4em;
+  --heading-spacing: 1.3em;
+  --list-indent: 1.45em;
+  --list-spacing: 0.16em;
+  --blockquote-border-thickness: 4px;
+
+  /* Heading Sizing & Weights */
+  --inline-title-font: var(--font-interface-theme);
+  --inline-title-size: 1.55em;
+  --inline-title-weight: 700;
+  --inline-title-line-height: 1.28;
+
+  --h1-font: var(--font-interface-theme);
+  --h2-font: var(--font-interface-theme);
+  --h3-font: var(--font-interface-theme);
+  --h4-font: var(--font-interface-theme);
+  --h5-font: var(--font-interface-theme);
+  --h6-font: var(--font-interface-theme);
+
+  --h1-size: 1.42em;
+  --h2-size: 1.24em;
+  --h3-size: 1.12em;
+  --h4-size: 1.03em;
+  --h5-size: 0.96em;
+  --h6-size: 0.90em;
+
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 700;
+  --h5-weight: 600;
+  --h6-weight: 600;
+
+  --h1-line-height: 1.28;
+  --h2-line-height: 1.28;
+  --h3-line-height: 1.28;
+  --h4-line-height: 1.28;
+  --h5-line-height: 1.28;
+  --h6-line-height: 1.28;
+
+  --bold-weight: 700;
+
+  /* Radii */
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 14px;
+}
+
+/* ── Light Mode: Unified Darkish Chrome Everywhere + Sepia Markdown Page ─── */
+.theme-light {
+  /* Make ALL chrome, sidebars, iPad drawers, settings, & modals darkish uniformly */
+  color-scheme: dark;
+
+  --background-primary: #1b1815;
+  --background-primary-alt: #24201c;
+  --background-secondary: #151311;
+  --background-secondary-alt: #100e0c;
+  --background-modifier-hover: rgba(255, 240, 220, 0.08);
+  --background-modifier-active-hover: rgba(194, 133, 76, 0.18);
+  --background-modifier-border: #322b25;
+  --background-modifier-border-hover: #473d34;
+  --background-modifier-border-focus: #c2854c;
+  --background-modifier-form-field: #25201c;
+  --background-modifier-cover: rgba(10, 9, 8, 0.72);
+  --background-modifier-message: #26211c;
+
+  --modal-background: #1b1815;
+  --modal-border-color: #362f28;
+  --prompt-background: #1b1815;
+
+  --text-normal: #ebe2d7;
+  --text-muted: #b0a293;
+  --text-faint: #84776a;
+  --text-on-accent: #fbf7ef;
+  --text-on-accent-inverted: #1b1815;
+  --text-accent: #e0a36b;
+  --text-accent-hover: #f0b984;
+
+  --interactive-normal: #29231e;
+  --interactive-hover: #362e27;
+  --interactive-accent: #9e662e;
+  --interactive-accent-hsl: 30, 55%, 40%;
+  --interactive-accent-hover: #b5773a;
+
+  /* Chrome / Titlebar / Tabs / Ribbon / iPad Drawers / Settings */
+  --titlebar-background: #12100e;
+  --titlebar-background-focused: #12100e;
+  --titlebar-text-color: #a89b8d;
+  --titlebar-text-color-focused: #ebe2d7;
+  --ribbon-background: #12100e;
+  --ribbon-background-collapsed: #12100e;
+  --tab-container-background: #12100e;
+  --tab-background-active: #24201c;
+  --tab-text-color: #9b8e80;
+  --tab-text-color-active: #f1eadb;
+  --tab-text-color-focused: #9b8e80;
+  --tab-text-color-focused-active: #f1eadb;
+  --tab-outline-color: #2f2822;
+  --divider-color: #2c2620;
+  --nav-item-color: #c9beb2;
+  --nav-item-color-hover: #f5eee4;
+  --nav-item-color-active: #e5a972;
+  --nav-item-background-hover: rgba(255, 240, 220, 0.06);
+  --nav-item-background-active: rgba(194, 133, 76, 0.16);
+  --icon-color: #aba093;
+  --icon-color-hover: #f5eee4;
+  --icon-color-active: #e5a972;
+  --icon-color-focused: #e5a972;
+  --status-bar-background: #12100e;
+  --status-bar-text-color: #a89b8d;
+  --toggle-thumb-color: #f5eee4;
+  --scrollbar-thumb-bg: rgba(185, 170, 154, 0.24);
+  --scrollbar-active-thumb-bg: rgba(185, 170, 154, 0.42);
+}
+
+/* Explicit iPad / Mobile Drawer & Toolbar consistency in Light Mode */
+.theme-light .workspace-drawer,
+.theme-light .workspace-drawer-header,
+.theme-light .workspace-drawer-active-tab-container,
+.theme-light .mobile-navbar,
+.theme-light .mobile-toolbar,
+.theme-light .modal.mod-settings,
+.theme-light .vertical-tab-header,
+.theme-light .vertical-tab-content-container,
+.theme-light .vertical-tab-content {
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+}
+
+.theme-light .workspace-drawer.mod-left,
+.theme-light .workspace-drawer.mod-right,
+.theme-light .vertical-tab-header {
+  background-color: var(--background-secondary);
+}
+
+/* Warm Sepia Beige strictly for Markdown Viewing & Editing Canvas (Desktop + iPad) */
+.theme-light .workspace-leaf-content[data-type="markdown"] .view-content,
+.theme-light .workspace-leaf-content[data-type="markdown"] .markdown-reading-view,
+.theme-light .workspace-leaf-content[data-type="markdown"] .markdown-source-view,
+.theme-light .popover.hover-popover .markdown-embed {
+  color-scheme: light;
+  background-color: #f1eadb;
+  color: #402e1c;
+
+  --background-primary: #f1eadb;
+  --background-primary-alt: #e7dcc6;
+  --background-secondary: #eae0cc;
+  --background-secondary-alt: #e3d7c0;
+  --background-modifier-hover: rgba(158, 102, 46, 0.10);
+  --background-modifier-active-hover: rgba(158, 102, 46, 0.16);
+  --background-modifier-border: #dbcfba;
+  --background-modifier-border-hover: #cabaa0;
+  --background-modifier-border-focus: #9e662e;
+  --background-modifier-form-field: #f7f2e7;
+
+  --text-normal: #402e1c;
+  --text-muted: #796149;
+  --text-faint: #917b64;
+  --text-accent: #9e662e;
+  --text-accent-hover: #7d4c1c;
+  --caret-color: #402e1c;
+
+  --inline-title-color: #8b3928;
+  --h1-color: #8b3928;
+  --h2-color: #8b3928;
+  --h3-color: #8b3928;
+  --h4-color: #8b3928;
+  --h5-color: #8b3928;
+  --h6-color: #8b3928;
+  --bold-color: #8b3928;
+  --italic-color: #1f597a;
+
+  --link-color: #9e662e;
+  --link-color-hover: #7d4c1c;
+  --link-external-color: #9e662e;
+  --link-external-color-hover: #7d4c1c;
+  --link-unresolved-color: #a67e56;
+
+  --blockquote-border-color: #9e662e;
+  --blockquote-background-color: #eae0cc;
+  --code-background: #e6dac3;
+  --code-normal: #402e1c;
+  --table-header-background: #e6dac3;
+  --table-header-color: #8b3928;
+  --table-header-weight: 700;
+  --table-text-color: #402e1c;
+  --table-border-color: #d5c7af;
+  --table-row-even-background: rgba(64, 46, 28, 0.035);
+
+  --text-selection: rgba(158, 102, 46, 0.22);
+  --text-highlight-bg: rgba(240, 198, 90, 0.45);
+  --list-marker-color: #402e1c;
+  --hr-color: #d5c7af;
+
+  --checkbox-color: #9e662e;
+  --checkbox-border-color: #8b745c;
+  --pill-background: #e4d8c0;
+  --pill-color: #402e1c;
+  --tag-background: rgba(158, 102, 46, 0.14);
+  --tag-color: #8b3928;
+  --scrollbar-thumb-bg: rgba(121, 97, 73, 0.28);
+  --scrollbar-active-thumb-bg: rgba(121, 97, 73, 0.48);
+}
+
+/* ── Dark Theme: Sampled Warm Charcoal (#2d2620) + Sampled Red (#e46558) ── */
+.theme-dark {
+  color-scheme: dark;
+
+  --background-primary: #2d2620;
+  --background-primary-alt: #362e27;
+  --background-secondary: #231e19;
+  --background-secondary-alt: #1c1814;
+  --background-modifier-hover: rgba(228, 101, 88, 0.11);
+  --background-modifier-active-hover: rgba(228, 101, 88, 0.18);
+  --background-modifier-border: #423830;
+  --background-modifier-border-hover: #56493f;
+  --background-modifier-border-focus: #e46558;
+  --background-modifier-form-field: #362e27;
+
+  /* Soft sepia-parchment text (easy on the eyes, not bright white or yellow) */
+  --text-normal: #d8cbba;
+  --text-muted: #ac9d8a;
+  --text-faint: #8e7a5d;
+  --text-on-accent: #f5ebe6;
+  --text-on-accent-inverted: #2d2620;
+
+  /* Exact Sampled Red Accent */
+  --interactive-normal: #383028;
+  --interactive-hover: #443a31;
+  --interactive-accent: #d45649;
+  --interactive-accent-hsl: 6, 62%, 56%;
+  --interactive-accent-hover: #e46558;
+
+  /* Headings & Bold = exact sampled red (#e46558) */
+  --inline-title-color: #e46558;
+  --h1-color: #e46558;
+  --h2-color: #e46558;
+  --h3-color: #e46558;
+  --h4-color: #e46558;
+  --h5-color: #e46558;
+  --h6-color: #e46558;
+  --bold-color: #e46558;
+  /* Italic = cool muted slate-blue */
+  --italic-color: #88b8d6;
+
+  --link-color: #e46558;
+  --link-color-hover: #f2887d;
+  --link-external-color: #e46558;
+  --link-external-color-hover: #f2887d;
+  --link-unresolved-color: #a86c64;
+
+  --blockquote-border-color: #e46558;
+  --blockquote-background-color: #352d26;
+  --code-background: #241f1a;
+  --code-normal: #d8cbba;
+  --table-header-background: #352d26;
+  --table-header-color: #e46558;
+  --table-header-weight: 700;
+  --table-text-color: #d8cbba;
+  --table-border-color: #463b32;
+  --table-row-even-background: rgba(216, 203, 186, 0.03);
+
+  --text-selection: rgba(228, 101, 88, 0.28);
+  --text-highlight-bg: rgba(228, 101, 88, 0.25);
+  --caret-color: #e46558;
+  --list-marker-color: #8e7a5d;
+  --hr-color: #463b32;
+
+  /* UI Chrome */
+  --titlebar-background: #1c1814;
+  --titlebar-background-focused: #1c1814;
+  --tab-background-active: #2d2620;
+  --nav-item-color: #bfb19f;
+  --nav-item-color-hover: #d8cbba;
+  --nav-item-color-active: #e46558;
+  --nav-item-background-active: rgba(228, 101, 88, 0.14);
+  --icon-color: #ac9d8a;
+  --icon-color-hover: #d8cbba;
+  --icon-color-active: #e46558;
+  --scrollbar-thumb-bg: rgba(172, 157, 138, 0.24);
+  --scrollbar-active-thumb-bg: rgba(172, 157, 138, 0.42);
+}
+
+/* ── Markdown Rendering & Live Preview Typography ─────────────────────────── */
+.markdown-rendered,
+.markdown-source-view.mod-cm6 .cm-scroller {
+  font-family: var(--font-text-theme);
+  font-size: var(--font-text-size);
+  line-height: var(--line-height-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+.view-content > .markdown-reading-view,
+.view-content > .markdown-source-view {
+  background-color: var(--background-primary);
+}
+
+/* Headings in Reading View — breathe away from above, hug what is below */
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6 {
+  font-family: var(--font-interface-theme);
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--h1-color);
+  margin-top: 1.3em;
+  margin-bottom: 0.16em;
+  letter-spacing: -0.01em;
+}
+
+.markdown-rendered > h1:first-child,
+.markdown-rendered > h2:first-child,
+.markdown-rendered > h3:first-child,
+.markdown-rendered > h4:first-child,
+.markdown-rendered > .mod-header + h1,
+.markdown-rendered > .mod-header + h2,
+.markdown-rendered > .mod-header + h3 {
+  margin-top: 0.2em;
+}
+
+.markdown-rendered h1 { font-size: 1.42em; }
+.markdown-rendered h2 { font-size: 1.24em; }
+.markdown-rendered h3 { font-size: 1.12em; }
+.markdown-rendered h4 { font-size: 1.03em; }
+
+/* Headings in Live Preview / Editor */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+  font-family: var(--font-interface-theme);
+  font-weight: 700;
+  line-height: 1.28;
+  padding-top: 1.15em;
+  padding-bottom: 0.06em;
+}
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header:first-child {
+  padding-top: 0.2em;
+}
+.markdown-source-view.mod-cm6 .HyperMD-header-1 { font-size: 1.42em; color: var(--h1-color); }
+.markdown-source-view.mod-cm6 .HyperMD-header-2 { font-size: 1.24em; color: var(--h2-color); }
+.markdown-source-view.mod-cm6 .HyperMD-header-3 { font-size: 1.12em; color: var(--h3-color); }
+.markdown-source-view.mod-cm6 .HyperMD-header-4 { font-size: 1.03em; color: var(--h4-color); }
+
+/* Bold & Italic */
+.markdown-rendered strong,
+.markdown-rendered b,
+.markdown-source-view.mod-cm6 .cm-strong {
+  color: var(--bold-color);
+  font-weight: 700;
+}
+
+.markdown-rendered em,
+.markdown-rendered i,
+.markdown-source-view.mod-cm6 .cm-em {
+  color: var(--italic-color);
+  font-style: italic;
+}
+
+/* Tighter Paragraph & List Spacing */
+.markdown-rendered p {
+  margin-top: 0;
+  margin-bottom: 0.45em;
+}
+
+.markdown-rendered ul,
+.markdown-rendered ol {
+  margin-top: 0;
+  margin-bottom: 0.45em;
+  padding-left: 1.45em;
+}
+
+.markdown-rendered li {
+  margin-bottom: 0.16em;
+}
+
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-header) {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Text insertion caret & I-beam color visibility (Light Sepia & Dark Mode) */
+.theme-light .workspace-leaf-content[data-type="markdown"] .view-content,
+.theme-light .workspace-leaf-content[data-type="markdown"] .cm-editor,
+.theme-light .workspace-leaf-content[data-type="markdown"] .cm-scroller,
+.theme-light .workspace-leaf-content[data-type="markdown"] .cm-content,
+.theme-light .workspace-leaf-content[data-type="markdown"] .inline-title,
+.theme-light .workspace-leaf-content[data-type="markdown"] .metadata-container {
+  color-scheme: light;
+  caret-color: #402e1c;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-cursor,
+.theme-light .markdown-source-view.mod-cm6 .cm-cursor-primary,
+.theme-light .markdown-source-view.mod-cm6 .cm-dropCursor {
+  border-left-color: #402e1c !important;
+}
+
+.theme-dark .workspace-leaf-content[data-type="markdown"] .cm-content,
+.theme-dark .workspace-leaf-content[data-type="markdown"] .inline-title {
+  caret-color: #e46558;
+}
+
+.theme-dark .markdown-source-view.mod-cm6 .cm-cursor,
+.theme-dark .markdown-source-view.mod-cm6 .cm-cursor-primary,
+.theme-dark .markdown-source-view.mod-cm6 .cm-dropCursor {
+  border-left-color: #e46558 !important;
+}
+
+.markdown-rendered ul > li::marker {
+  color: var(--list-marker-color);
+}
+
+.markdown-source-view.mod-cm6 .list-bullet::after {
+  background-color: var(--list-marker-color);
+}
+
+/* Tables: always render column header titles bold & red */
+.markdown-rendered table thead th,
+.markdown-rendered table th,
+.markdown-source-view.mod-cm6 .cm-table-widget table thead th,
+.markdown-source-view.mod-cm6 .cm-table-widget table th,
+.markdown-source-view.mod-cm6 .table-editor thead th,
+.markdown-source-view.mod-cm6 .table-editor th {
+  font-family: var(--font-interface-theme);
+  font-weight: 700;
+  color: var(--table-header-color);
+  background-color: var(--table-header-background);
+}
+
+.markdown-rendered table th *,
+.markdown-source-view.mod-cm6 .cm-table-widget table th *,
+.markdown-source-view.mod-cm6 .table-editor th * {
+  color: inherit;
+  font-weight: 700;
+}
+
+.markdown-rendered table td,
+.markdown-source-view.mod-cm6 .cm-table-widget table td,
+.markdown-source-view.mod-cm6 .table-editor td {
+  color: var(--table-text-color);
+}
+
+/* Blockquotes styled like .article-summary-box */
+.markdown-rendered blockquote {
+  background-color: var(--blockquote-background-color);
+  border-left: 4px solid var(--blockquote-border-color);
+  border-radius: 0 12px 12px 0;
+  padding: 10px 16px;
+  margin: 0.7em 0;
+}
+
+/* Keep UI elements crisp in Inter */
+.workspace-leaf-content .view-header-title,
+.nav-files-container,
+.workspace-tab-header-inner-title,
+.modal-container,
+.menu,
+.status-bar {
+  font-family: var(--font-interface-theme);
+}
