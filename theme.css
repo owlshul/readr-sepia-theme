@@ -182,6 +182,8 @@ body {
   --text-accent: #9e662e;
   --text-accent-hover: #7d4c1c;
   --caret-color: #402e1c;
+  --interactive-normal: #e4d8c0;
+  --interactive-hover: #d8c8aa;
 
   --inline-title-color: #8b3928;
   --h1-color: #8b3928;
