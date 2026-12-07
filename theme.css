@@ -156,11 +156,19 @@ body {
   background-color: var(--background-secondary);
 }
 
-/* Warm Sepia Beige strictly for Markdown Viewing & Editing Canvas (Desktop + iPad) */
+/* Warm Sepia Beige strictly for Markdown Viewing, Editing Canvas & Print / PDF Export (Desktop + iPad) */
 .theme-light .workspace-leaf-content[data-type="markdown"] .view-content,
 .theme-light .workspace-leaf-content[data-type="markdown"] .markdown-reading-view,
 .theme-light .workspace-leaf-content[data-type="markdown"] .markdown-source-view,
-.theme-light .popover.hover-popover .markdown-embed {
+.theme-light .popover.hover-popover .markdown-embed,
+.theme-light .print,
+.theme-light .print .markdown-preview-view,
+.theme-light .print .markdown-rendered,
+.theme-dark .print,
+.theme-dark .print .markdown-preview-view,
+.theme-dark .print .markdown-rendered,
+body.is-printing .print,
+body.is-printing .markdown-rendered {
   color-scheme: light;
   background-color: #f1eadb;
   color: #402e1c;
@@ -514,4 +522,147 @@ body {
 .menu,
 .status-bar {
   font-family: var(--font-interface-theme);
+}
+
+/* ── Print & Obsidian Export to PDF Fidelity (Matches On-Screen Sepia) ── */
+body.is-printing,
+.print,
+.print .markdown-preview-view,
+.print .markdown-rendered {
+  color-scheme: light !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  background-color: #f1eadb !important;
+  color: #402e1c !important;
+  font-family: var(--font-text-theme) !important;
+}
+
+@media print {
+  @page {
+    background: #f1eadb;
+  }
+
+  html,
+  body,
+  body.theme-light,
+  body.theme-dark,
+  body.is-printing,
+  .print,
+  .print .markdown-preview-view,
+  .print .markdown-rendered {
+    color-scheme: light !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background-color: #f1eadb !important;
+    color: #402e1c !important;
+    font-family: var(--font-text-theme) !important;
+  }
+
+  .print * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print .markdown-preview-view,
+  .print .markdown-rendered {
+    padding: 0 !important;
+  }
+
+  .print p,
+  .print li,
+  .print blockquote,
+  .print td {
+    color: #402e1c !important;
+  }
+
+  .print .inline-title,
+  .print h1,
+  .print h2,
+  .print h3,
+  .print h4,
+  .print h5,
+  .print h6 {
+    font-family: var(--font-interface-theme) !important;
+    color: #8b3928 !important;
+    font-weight: 700 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print strong,
+  .print b {
+    color: #8b3928 !important;
+    font-weight: 700 !important;
+  }
+
+  .print em,
+  .print i {
+    color: #1f597a !important;
+    font-style: italic !important;
+  }
+
+  .print a {
+    color: #9e662e !important;
+  }
+
+  .print ul > li::marker,
+  .print ol > li::marker {
+    color: #402e1c !important;
+  }
+
+  .print table th,
+  .print table thead th {
+    font-family: var(--font-interface-theme) !important;
+    color: #8b3928 !important;
+    background-color: #e6dac3 !important;
+    border-color: #d5c7af !important;
+    font-weight: 700 !important;
+  }
+
+  .print table th *,
+  .print table thead th * {
+    color: #8b3928 !important;
+  }
+
+  .print table td {
+    color: #402e1c !important;
+    border-color: #d5c7af !important;
+  }
+
+  .print table tr:nth-child(even) td {
+    background-color: rgba(64, 46, 28, 0.035) !important;
+  }
+
+  .print blockquote {
+    background-color: #eae0cc !important;
+    border-left: 4px solid #9e662e !important;
+    color: #402e1c !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print code,
+  .print pre {
+    background-color: #e6dac3 !important;
+    color: #402e1c !important;
+    font-family: var(--font-monospace-theme) !important;
+  }
+
+  .print pre,
+  .print img,
+  .print figure,
+  .print tr,
+  .print .callout {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print hr {
+    border-color: #d5c7af !important;
+  }
+
+  .print mark {
+    background-color: rgba(240, 198, 90, 0.45) !important;
+    color: #402e1c !important;
+  }
 }
