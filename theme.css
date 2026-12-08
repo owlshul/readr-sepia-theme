@@ -526,6 +526,7 @@ body.is-printing .markdown-rendered {
 
 /* ── Print & Obsidian Export to PDF Fidelity (Matches On-Screen Sepia) ── */
 body.is-printing,
+body.print,
 .print,
 .print .markdown-preview-view,
 .print .markdown-rendered {
@@ -539,7 +540,8 @@ body.is-printing,
 
 @media print {
   @page {
-    background: #f1eadb;
+    margin: 0 !important;
+    background-color: #f1eadb !important;
   }
 
   html,
@@ -547,15 +549,29 @@ body.is-printing,
   body.theme-light,
   body.theme-dark,
   body.is-printing,
-  .print,
-  .print .markdown-preview-view,
-  .print .markdown-rendered {
+  body.print,
+  .print {
     color-scheme: light !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
     background-color: #f1eadb !important;
     color: #402e1c !important;
     font-family: var(--font-text-theme) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 100% !important;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-color: #f1eadb !important;
+    z-index: -1;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   .print * {
@@ -564,8 +580,20 @@ body.is-printing,
   }
 
   .print .markdown-preview-view,
-  .print .markdown-rendered {
-    padding: 0 !important;
+  .print .markdown-rendered,
+  .markdown-preview-view.print {
+    background-color: transparent !important;
+    color: #402e1c !important;
+    max-width: 780px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 12mm 16mm !important;
+    box-sizing: border-box !important;
+  }
+
+  .print .markdown-preview-sizer {
+    min-height: 0 !important;
+    padding-bottom: 0 !important;
   }
 
   .print p,
@@ -585,6 +613,10 @@ body.is-printing,
     font-family: var(--font-interface-theme) !important;
     color: #8b3928 !important;
     font-weight: 700 !important;
+  }
+
+  .print h1,
+  .print h2 {
     break-after: avoid;
     page-break-after: avoid;
   }
@@ -637,8 +669,13 @@ body.is-printing,
     background-color: #eae0cc !important;
     border-left: 4px solid #9e662e !important;
     color: #402e1c !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
+    padding: 8px 14px !important;
+    margin: 0.55em 0 !important;
+  }
+
+  .print blockquote:has(img) {
+    padding: 10px 14px !important;
+    margin: 0.55em auto !important;
   }
 
   .print code,
@@ -648,11 +685,19 @@ body.is-printing,
     font-family: var(--font-monospace-theme) !important;
   }
 
-  .print pre,
-  .print img,
-  .print figure,
-  .print tr,
-  .print .callout {
+  .print img {
+    display: block !important;
+    max-width: 100% !important;
+    max-height: 380px !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    margin: 6px auto !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print tr {
     break-inside: avoid;
     page-break-inside: avoid;
   }
