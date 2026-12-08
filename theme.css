@@ -540,8 +540,20 @@ body.print,
 
 @media print {
   @page {
-    margin: 0 !important;
-    background-color: #f1eadb !important;
+    background-color: #f1eadb;
+  }
+
+  body,
+  .print,
+  .print .markdown-preview-view,
+  .print .markdown-rendered,
+  .print blockquote,
+  .print pre,
+  .print code,
+  .print table th,
+  .print mark {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   html,
@@ -552,42 +564,27 @@ body.print,
   body.print,
   .print {
     color-scheme: light !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
     background-color: #f1eadb !important;
     color: #402e1c !important;
     font-family: var(--font-text-theme) !important;
+  }
+
+  body:not(.is-mobile) {
     margin: 0 !important;
     padding: 0 !important;
     width: 100% !important;
     max-width: none !important;
-    min-height: 100% !important;
-  }
-
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background-color: #f1eadb !important;
-    z-index: -1;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-
-  .print * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
   }
 
   .print .markdown-preview-view,
   .print .markdown-rendered,
   .markdown-preview-view.print {
-    background-color: transparent !important;
+    background-color: #f1eadb !important;
     color: #402e1c !important;
     max-width: 780px !important;
     width: 100% !important;
     margin: 0 auto !important;
-    padding: 12mm 16mm !important;
+    padding: 10mm 14mm !important;
     box-sizing: border-box !important;
   }
 
