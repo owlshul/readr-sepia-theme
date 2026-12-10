@@ -11,7 +11,7 @@ body {
   --font-text-theme: 'Literata', Georgia, 'Times New Roman', serif;
   --font-editor-theme: 'Literata', Georgia, 'Times New Roman', serif;
   --font-interface-theme: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-monospace-theme: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-monospace-theme: 'SF Mono', Menlo, Consolas, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Tightened Reading Typography & Spacing */
   --font-text-size: 17px;
@@ -211,8 +211,12 @@ body.is-printing .markdown-rendered {
 
   --blockquote-border-color: #9e662e;
   --blockquote-background-color: #eae0cc;
-  --code-background: #e6dac3;
-  --code-normal: #402e1c;
+  --code-background: #f6efe0;
+  --code-normal: #332314;
+  --code-border-color: #d5c7af;
+  --inline-code-bg: rgba(158, 102, 46, 0.11);
+  --inline-code-border: rgba(158, 102, 46, 0.22);
+  --inline-code-color: #7c3323;
   --table-header-background: #e6dac3;
   --table-header-color: #8b3928;
   --table-header-weight: 700;
@@ -284,8 +288,12 @@ body.is-printing .markdown-rendered {
 
   --blockquote-border-color: #e46558;
   --blockquote-background-color: #352d26;
-  --code-background: #241f1a;
-  --code-normal: #d8cbba;
+  --code-background: #231d18;
+  --code-normal: #e8dccb;
+  --code-border-color: #463b32;
+  --inline-code-bg: rgba(228, 101, 88, 0.14);
+  --inline-code-border: rgba(228, 101, 88, 0.26);
+  --inline-code-color: #f0b2a8;
   --table-header-background: #352d26;
   --table-header-color: #e46558;
   --table-header-weight: 700;
@@ -514,6 +522,95 @@ body.is-printing .markdown-rendered {
   margin-top: 6px;
 }
 
+/* Code Blocks & Visual Mind-Maps (Crisp Diagrams in Reading View & Live Preview) */
+.markdown-rendered pre {
+  position: relative;
+  background-color: var(--code-background);
+  color: var(--code-normal);
+  border: 1px solid var(--code-border-color, var(--background-modifier-border));
+  border-left: 3.5px solid var(--blockquote-border-color);
+  border-radius: 10px;
+  padding: 15px 18px;
+  margin: 0.9em 0;
+  font-family: var(--font-monospace-theme);
+  font-size: 12.8px;
+  line-height: 1.48;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  white-space: pre;
+  overflow-x: auto;
+  box-shadow: 0 1px 4px rgba(64, 46, 28, 0.06);
+}
+
+.markdown-rendered pre > code {
+  background-color: transparent !important;
+  color: inherit !important;
+  border: none !important;
+  padding: 0 !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  white-space: pre;
+}
+
+.markdown-rendered :not(pre) > code {
+  font-family: var(--font-monospace-theme);
+  font-size: 0.86em;
+  color: var(--inline-code-color, var(--code-normal));
+  background-color: var(--inline-code-bg, var(--code-background));
+  border: 1px solid var(--inline-code-border, transparent);
+  border-radius: 5px;
+  padding: 0.08em 0.36em;
+  font-variant-ligatures: none;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+  background-color: var(--code-background) !important;
+  color: var(--code-normal);
+  font-family: var(--font-monospace-theme) !important;
+  font-size: 13px !important;
+  line-height: 1.48 !important;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  border-left: 3.5px solid var(--blockquote-border-color);
+  border-right: 1px solid var(--code-border-color, var(--background-modifier-border));
+  padding-left: 14px !important;
+  padding-right: 14px !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin {
+  border-top: 1px solid var(--code-border-color, var(--background-modifier-border));
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  padding-top: 8px !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-end {
+  border-bottom: 1px solid var(--code-border-color, var(--background-modifier-border));
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  padding-bottom: 8px !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock .cm-formatting-code-block {
+  opacity: 0.45;
+  font-size: 0.85em;
+}
+
+.markdown-source-view.mod-cm6 .cm-inline-code {
+  font-family: var(--font-monospace-theme);
+  font-size: 0.88em;
+  color: var(--inline-code-color, var(--code-normal));
+  background-color: var(--inline-code-bg, var(--code-background));
+  border-radius: 4px;
+  font-variant-ligatures: none;
+}
+
 /* Keep UI elements crisp in Inter */
 .workspace-leaf-content .view-header-title,
 .nav-files-container,
@@ -675,11 +772,42 @@ body.print,
     margin: 0.55em auto !important;
   }
 
-  .print code,
   .print pre {
-    background-color: #e6dac3 !important;
-    color: #402e1c !important;
+    background-color: #f6efe0 !important;
+    color: #332314 !important;
+    border: 1px solid #d5c7af !important;
+    border-left: 3.5px solid #9e662e !important;
+    border-radius: 8px !important;
+    padding: 11px 14px !important;
+    margin: 0.7em 0 !important;
     font-family: var(--font-monospace-theme) !important;
+    font-size: 11px !important;
+    line-height: 1.42 !important;
+    font-variant-ligatures: none !important;
+    font-feature-settings: "liga" 0, "calt" 0 !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: break-word !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print pre code {
+    background-color: transparent !important;
+    color: #332314 !important;
+    border: none !important;
+    padding: 0 !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    white-space: pre-wrap !important;
+  }
+
+  .print :not(pre) > code {
+    background-color: rgba(158, 102, 46, 0.11) !important;
+    color: #7c3323 !important;
+    border: 1px solid rgba(158, 102, 46, 0.2) !important;
+    font-family: var(--font-monospace-theme) !important;
+    padding: 0.06em 0.32em !important;
   }
 
   .print img {
