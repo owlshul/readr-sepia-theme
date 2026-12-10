@@ -372,8 +372,8 @@ body.is-printing .markdown-rendered {
   font-family: var(--font-interface-theme);
   font-weight: 700;
   line-height: 1.28;
-  padding-top: 1.15em;
-  padding-bottom: 0.06em;
+  padding-top: 0.85em;
+  padding-bottom: 0;
 }
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header:first-child {
   padding-top: 0.2em;
@@ -415,9 +415,34 @@ body.is-printing .markdown-rendered {
   margin-bottom: 0.16em;
 }
 
-.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-header) {
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-header):not(.HyperMD-codeblock) {
   padding-top: 0;
   padding-bottom: 0;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-list-line {
+  line-height: 1.44;
+  padding-top: 0.06em;
+  padding-bottom: 0.1em;
+}
+
+/* Compress blank spacer lines in Live Preview so editing gaps match Reading View */
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock):not(.cm-active):has(> br:only-child) {
+  font-size: 0.45em !important;
+  line-height: 1 !important;
+  min-height: 0.45em !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header + .cm-line:not(.HyperMD-codeblock):not(.cm-active):has(> br:only-child) {
+  font-size: 0.18em !important;
+  min-height: 0.18em !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-embed-block {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
 }
 
 /* Text insertion caret & I-beam color visibility (Light Sepia & Dark Mode) */
