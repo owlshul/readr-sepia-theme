@@ -280,6 +280,26 @@ body {
   --toggle-thumb-color: #f5eee4;
   --scrollbar-thumb-bg: rgba(185, 170, 154, 0.24);
   --scrollbar-active-thumb-bg: rgba(185, 170, 154, 0.42);
+
+  --settings-background: #1b1815;
+  --setting-group-heading-color: #ebe2d7;
+  --setting-items-background: #24201c;
+  --setting-items-border-color: #322b25;
+  --setting-items-divider-color: #322b25;
+  --setting-item-name-color: #ebe2d7;
+  --dropdown-background: #29231e;
+  --dropdown-background-hover: #362e27;
+  --dropdown-icon-background: #29231e;
+  --hotkey-background: #2c2722;
+  --checkbox-color: #9e662e;
+  --checkbox-border-color: #7a6b5d;
+  --search-clear-button-color: #b0a293;
+  --search-icon-color: #b0a293;
+  --search-result-background: #1b1815;
+  --pill-background: #29231e;
+  --pill-color: #ebe2d7;
+  --pill-color-hover: #f5eee4;
+  --pill-border-color: #423830;
 }
 
 .theme-light .titlebar,
@@ -302,21 +322,44 @@ body {
   color: var(--text-normal);
 }
 
+.theme-light .modal-container .mod-settings {
+  --dropdown-background: #29231e;
+  --dropdown-background-hover: #362e27;
+  --dropdown-icon-background: #29231e;
+}
+
 .theme-light .modal-container .setting-group,
+.theme-light .modal-container .setting-group-search,
 .theme-light .modal-container .setting-items,
+.theme-light .modal-container .setting-item,
 .theme-light .modal-container .setting-card {
   background-color: #24201c;
   border-color: #322b25;
+  color: #ebe2d7;
+}
+
+.theme-light .modal-container .setting-item-heading {
+  background-color: transparent;
+}
+
+.theme-light .modal-container .setting-item-name,
+.theme-light .modal-container .setting-group-heading {
+  color: #ebe2d7;
+}
+
+.theme-light .modal-container .setting-item-description {
+  color: #b0a293;
 }
 
 .theme-light .modal-container select.dropdown,
 .theme-light .modal-container select,
+.theme-light .modal-container .combobox-button,
 .theme-light .modal-container input[type="text"],
 .theme-light .modal-container input[type="search"],
 .theme-light .modal-container textarea {
-  background-color: #29231e;
-  color: #ebe2d7;
-  border-color: #473d34;
+  background-color: #29231e !important;
+  color: #ebe2d7 !important;
+  border-color: #473d34 !important;
 }
 
 .theme-light .workspace-drawer.mod-left,
