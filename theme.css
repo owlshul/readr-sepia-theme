@@ -85,7 +85,13 @@ body {
   --background-modifier-border-focus: #2b5d7a;
   --background-modifier-form-field: #ebe3d6;
   --background-modifier-cover: rgba(238, 230, 221, 0.85);
-  --background-modifier-message: #ebe3d6;
+  --background-modifier-message: #24201c;
+  --tooltip-background: #24201c;
+  --tooltip-color: #f7f2ec;
+  --notice-background: #24201c;
+  --notice-color: #f7f2ec;
+  --menu-background: #1b1815;
+  --menu-border-color: #362f28;
 
   --color-base-00: #f6f0e8;
   --color-base-05: #f2ebe2;
@@ -360,6 +366,25 @@ body {
   background-color: #29231e !important;
   color: #ebe2d7 !important;
   border-color: #473d34 !important;
+}
+
+.theme-light .tooltip,
+.theme-light .notice {
+  background-color: #24201c !important;
+  color: #f7f2ec !important;
+  border: 1px solid #3c342c;
+}
+
+.theme-light .menu {
+  background-color: #1b1815 !important;
+  color: #ebe2d7 !important;
+  border-color: #362f28 !important;
+}
+
+.theme-light .popover:not(.hover-popover) {
+  background-color: #1b1815;
+  color: #ebe2d7;
+  border-color: #362f28;
 }
 
 .theme-light .workspace-drawer.mod-left,
