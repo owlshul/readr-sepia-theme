@@ -178,9 +178,18 @@ body {
   --tag-color: #2b5d7a;
   --scrollbar-thumb-bg: rgba(79, 73, 95, 0.22);
   --scrollbar-active-thumb-bg: rgba(79, 73, 95, 0.42);
+
+  --mermaid-background: #eee6dd;
+  --mermaid-surface: #ebe3d6;
+  --mermaid-surface-alt: #f4eee5;
+  --mermaid-border-color: #cbbba6;
+  --mermaid-text-color: #3d3544;
+  --mermaid-muted-color: #5c5468;
+  --mermaid-line-color: #574c5c;
+  --mermaid-accent: #ad5d54;
 }
 
-/* Dark Chrome strictly scoped to Sidebars, Ribbon, Titlebar, Tabs, Status Bar & Settings */
+/* Dark Chrome strictly scoped to Sidebars, Ribbon, Titlebar, Tabs, Status Bar, Menus & Settings */
 .theme-light .titlebar,
 .theme-light .workspace-ribbon,
 .theme-light .workspace-split.mod-left-split,
@@ -191,16 +200,31 @@ body {
 .theme-light .status-bar,
 .theme-light .mobile-navbar,
 .theme-light .mobile-toolbar,
+.theme-light .modal-container,
+.theme-light .modal,
 .theme-light .modal.mod-settings,
 .theme-light .prompt,
 .theme-light .menu,
 .theme-light .suggestion-container {
   color-scheme: dark;
 
+  --color-base-00: #151311;
+  --color-base-05: #181613;
+  --color-base-10: #1b1815;
+  --color-base-20: #24201c;
+  --color-base-25: #2c2722;
+  --color-base-30: #362f28;
+  --color-base-35: #413830;
+  --color-base-40: #4c4239;
+  --color-base-50: #786a5c;
+  --color-base-60: #998979;
+  --color-base-70: #b0a293;
+  --color-base-100: #ebe2d7;
+
   --background-primary: #1b1815;
   --background-primary-alt: #24201c;
   --background-secondary: #151311;
-  --background-secondary-alt: #100e0c;
+  --background-secondary-alt: #24201c;
   --background-modifier-hover: rgba(255, 240, 220, 0.08);
   --background-modifier-active-hover: rgba(194, 133, 76, 0.18);
   --background-modifier-border: #322b25;
@@ -269,12 +293,30 @@ body {
 .theme-light .status-bar,
 .theme-light .mobile-navbar,
 .theme-light .mobile-toolbar,
+.theme-light .modal,
 .theme-light .modal.mod-settings,
 .theme-light .vertical-tab-header,
 .theme-light .vertical-tab-content-container,
 .theme-light .vertical-tab-content {
   background-color: var(--background-primary);
   color: var(--text-normal);
+}
+
+.theme-light .modal-container .setting-group,
+.theme-light .modal-container .setting-items,
+.theme-light .modal-container .setting-card {
+  background-color: #24201c;
+  border-color: #322b25;
+}
+
+.theme-light .modal-container select.dropdown,
+.theme-light .modal-container select,
+.theme-light .modal-container input[type="text"],
+.theme-light .modal-container input[type="search"],
+.theme-light .modal-container textarea {
+  background-color: #29231e;
+  color: #ebe2d7;
+  border-color: #473d34;
 }
 
 .theme-light .workspace-drawer.mod-left,
@@ -707,7 +749,7 @@ body.is-printing .markdown-rendered {
   color: #4f495f !important;
 }
 
-/* Mermaid Diagrams — No outer wrapper background; crisp light-beige boxes + dark text & arrows */
+/* Mermaid Diagrams — Native Obsidian `pele` (--mermaid-* / --pele-*) + Classic SVG overrides */
 .theme-light .workspace-leaf-content[data-type="markdown"] .mermaid,
 .theme-light .popover.hover-popover .mermaid,
 .print .mermaid {
@@ -716,6 +758,24 @@ body.is-printing .markdown-rendered {
   padding: 6px 0 !important;
   margin: 0.7em 0;
   color: #3d3544;
+
+  --mermaid-background: #eee6dd;
+  --mermaid-surface: #ebe3d6;
+  --mermaid-surface-alt: #f4eee5;
+  --mermaid-border-color: #cbbba6;
+  --mermaid-text-color: #3d3544;
+  --mermaid-muted-color: #5c5468;
+  --mermaid-line-color: #574c5c;
+  --mermaid-accent: #ad5d54;
+
+  --pele-bg: #eee6dd;
+  --pele-fg: #3d3544;
+  --pele-muted: #5c5468;
+  --pele-line: #574c5c;
+  --pele-surface: #ebe3d6;
+  --pele-surface-alt: #f4eee5;
+  --pele-border: #cbbba6;
+  --pele-accent: #ad5d54;
 }
 
 .theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg,
@@ -723,47 +783,54 @@ body.is-printing .markdown-rendered {
 .print .mermaid svg {
   background-color: transparent !important;
   color: #3d3544 !important;
+  --pele-bg: #eee6dd;
+  --pele-fg: #3d3544;
+  --pele-muted: #5c5468;
+  --pele-line: #574c5c;
+  --pele-surface: #ebe3d6;
+  --pele-surface-alt: #f4eee5;
+  --pele-border: #cbbba6;
 }
 
-.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg[id] .node :is(rect, polygon, circle, ellipse, path),
-.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg[id] :is(.basic.label-container, .label-container, .actor),
-.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg[id] [class^="section-"] :is(rect, path),
-.print .mermaid svg[id] .node :is(rect, polygon, circle, ellipse, path),
-.print .mermaid svg[id] :is(.basic.label-container, .label-container) {
+.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg .node :is(rect, polygon, circle, ellipse, path),
+.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg :is(.basic.label-container, .label-container, .actor),
+.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg [class^="section-"] :is(rect, path),
+.print .mermaid svg .node :is(rect, polygon, circle, ellipse, path),
+.print .mermaid svg :is(.basic.label-container, .label-container) {
   fill: #ebe3d6 !important;
   stroke: #c4b49f !important;
   stroke-width: 1.25px !important;
 }
 
-.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg[id] .cluster rect,
-.print .mermaid svg[id] .cluster rect {
+.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg .cluster rect,
+.print .mermaid svg .cluster rect {
   fill: #f4eee5 !important;
   stroke: #cbbba6 !important;
   stroke-width: 1.2px !important;
 }
 
-.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg[id] :is(.nodeLabel, .nodeLabel p, .nodeLabel span, .label, .label text, .cluster-label span, .actor text, .messageText, text, tspan),
-.print .mermaid svg[id] :is(.nodeLabel, .nodeLabel p, .label, text, tspan) {
+.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg :is(.nodeLabel, .nodeLabel p, .nodeLabel span, .label, .label text, .cluster-label span, .actor text, .messageText, text, tspan),
+.print .mermaid svg :is(.nodeLabel, .nodeLabel p, .label, text, tspan) {
   color: #3d3544 !important;
   fill: #3d3544 !important;
 }
 
-.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg[id] :is(.flowchart-link, .edgePath .path, path.path, path[id^="L-"], path[id^="L_"], .relation, .messageLine0, .messageLine1),
-.print .mermaid svg[id] :is(.flowchart-link, .edgePath .path, path.path, path[id^="L-"], path[id^="L_"]) {
+.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg :is(.flowchart-link, .edgePath .path, path.path, path[id^="L-"], path[id^="L_"], .relation, .messageLine0, .messageLine1),
+.print .mermaid svg :is(.flowchart-link, .edgePath .path, path.path, path[id^="L-"], path[id^="L_"]) {
   stroke: #574c5c !important;
   stroke-width: 1.6px !important;
 }
 
-.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg[id] marker :is(path, polygon, circle),
-.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg[id] :is(.arrowheadPath, .arrowMarkerPath),
-.print .mermaid svg[id] marker :is(path, polygon, circle),
-.print .mermaid svg[id] :is(.arrowheadPath, .arrowMarkerPath) {
+.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg marker :is(path, polygon, circle),
+.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg :is(.arrowheadPath, .arrowMarkerPath),
+.print .mermaid svg marker :is(path, polygon, circle),
+.print .mermaid svg :is(.arrowheadPath, .arrowMarkerPath) {
   fill: #574c5c !important;
   stroke: #574c5c !important;
 }
 
-.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg[id] :is(.edgeLabel, .edgeLabel rect, .edgeLabel div, .edgeLabel p, .edgeLabel span, .labelBkg),
-.print .mermaid svg[id] :is(.edgeLabel, .edgeLabel rect, .edgeLabel div, .edgeLabel p, .edgeLabel span, .labelBkg) {
+.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg :is(.edgeLabel, .edgeLabel rect, .edgeLabel div, .edgeLabel p, .edgeLabel span, .labelBkg),
+.print .mermaid svg :is(.edgeLabel, .edgeLabel rect, .edgeLabel div, .edgeLabel p, .edgeLabel span, .labelBkg) {
   background-color: #f4eee5 !important;
   fill: #f4eee5 !important;
   color: #3d3544 !important;
@@ -1043,11 +1110,64 @@ body:not(.is-grabbing) .nav-files-container > div > .nav-file .nav-file-title:ho
   font-weight: 600;
 }
 
-/* Bookmarks pane powder accents */
+/* Bookmarks & Right Sidebar Outline Connecting Guide Lines */
 [data-type="bookmarks"] .tree-item > .tree-item-self {
   border-radius: 6px;
   background-color: rgba(var(--rf-rgb, 186, 155, 219), 0.15);
   margin-bottom: 2px;
+}
+
+.workspace-leaf-content[data-type="outline"] .view-content > div > .tree-item:nth-child(10n + 2),
+.workspace-leaf-content[data-type="outline"] .outline > .tree-item:nth-child(10n + 2) { --rf-rgb: var(--sp-rf-1); }
+.workspace-leaf-content[data-type="outline"] .view-content > div > .tree-item:nth-child(10n + 3),
+.workspace-leaf-content[data-type="outline"] .outline > .tree-item:nth-child(10n + 3) { --rf-rgb: var(--sp-rf-2); }
+.workspace-leaf-content[data-type="outline"] .view-content > div > .tree-item:nth-child(10n + 4),
+.workspace-leaf-content[data-type="outline"] .outline > .tree-item:nth-child(10n + 4) { --rf-rgb: var(--sp-rf-3); }
+.workspace-leaf-content[data-type="outline"] .view-content > div > .tree-item:nth-child(10n + 5),
+.workspace-leaf-content[data-type="outline"] .outline > .tree-item:nth-child(10n + 5) { --rf-rgb: var(--sp-rf-4); }
+.workspace-leaf-content[data-type="outline"] .view-content > div > .tree-item:nth-child(10n + 6),
+.workspace-leaf-content[data-type="outline"] .outline > .tree-item:nth-child(10n + 6) { --rf-rgb: var(--sp-rf-5); }
+.workspace-leaf-content[data-type="outline"] .view-content > div > .tree-item:nth-child(10n + 7),
+.workspace-leaf-content[data-type="outline"] .outline > .tree-item:nth-child(10n + 7) { --rf-rgb: var(--sp-rf-6); }
+.workspace-leaf-content[data-type="outline"] .view-content > div > .tree-item:nth-child(10n + 8),
+.workspace-leaf-content[data-type="outline"] .outline > .tree-item:nth-child(10n + 8) { --rf-rgb: var(--sp-rf-7); }
+.workspace-leaf-content[data-type="outline"] .view-content > div > .tree-item:nth-child(10n + 9),
+.workspace-leaf-content[data-type="outline"] .outline > .tree-item:nth-child(10n + 9) { --rf-rgb: var(--sp-rf-8); }
+.workspace-leaf-content[data-type="outline"] .view-content > div > .tree-item:nth-child(10n + 10),
+.workspace-leaf-content[data-type="outline"] .outline > .tree-item:nth-child(10n + 10) { --rf-rgb: var(--sp-rf-9); }
+.workspace-leaf-content[data-type="outline"] .view-content > div > .tree-item:nth-child(10n + 1),
+.workspace-leaf-content[data-type="outline"] .outline > .tree-item:nth-child(10n + 1) { --rf-rgb: var(--sp-rf-10); }
+
+.workspace-leaf-content[data-type="outline"] .tree-item-children .tree-item {
+  --rf-rgb: inherit;
+}
+
+.workspace-leaf-content[data-type="outline"] .tree-item-children {
+  border-inline-start: 2px solid rgba(var(--rf-rgb, 186, 155, 219), 0.55) !important;
+  margin-inline-start: 10px;
+  padding-inline-start: 6px;
+}
+
+.workspace-leaf-content[data-type="outline"] .tree-item-self {
+  border-radius: 6px;
+  border-left: none !important;
+  margin: 1px 0;
+}
+
+.workspace-leaf-content[data-type="outline"] .tree-item-self:hover {
+  background-color: rgba(var(--rf-rgb, 186, 155, 219), 0.14);
+}
+
+.workspace-leaf-content[data-type="outline"] .tree-item-self.is-active {
+  background-color: rgba(var(--rf-rgb, 186, 155, 219), 0.22);
+  color: #ffffff !important;
+}
+
+.workspace-split.mod-right-split .tree-item-children,
+.workspace-drawer.mod-right .tree-item-children {
+  border-inline-start: 1.5px solid rgba(var(--rf-rgb, 185, 170, 154), 0.36);
+  margin-inline-start: 10px;
+  padding-inline-start: 6px;
 }
 
 /* ── Print & Obsidian Export to PDF Fidelity (Matches On-Screen Soft Paper) ── */
