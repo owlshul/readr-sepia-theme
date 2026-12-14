@@ -7,9 +7,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..800;1,8..60,400..700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 body {
-  /* Fonts — Apple New York (via Obsidian textFontFamily override & ui-serif) + Source Serif headings */
-  --font-text-theme: ui-serif, 'New York', 'Newsreader', 'Iowan Old Style', Georgia, serif;
-  --font-editor-theme: ui-serif, 'New York', 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  /* Fonts — Apple New York on Mac/iPad + Newsreader / Source Serif 4 fallback on Android/Linux/Windows */
+  --font-text-theme: 'New York', 'Newsreader', 'Source Serif 4', 'Iowan Old Style', ui-serif, Georgia, serif;
+  --font-editor-theme: 'New York', 'Newsreader', 'Source Serif 4', 'Iowan Old Style', ui-serif, Georgia, serif;
+  --font-text: var(--font-text-override, 'New York'), var(--font-text-theme);
   --font-interface-theme: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-monospace-theme: 'SF Mono', Menlo, Consolas, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
@@ -28,7 +29,7 @@ body {
   --blockquote-border-thickness: 4px;
 
   /* Heading Sizing & Weights — Bold Editorial Serif matching Soft Paper */
-  --sp-heading-font: 'Source Serif 4', 'Source Serif Pro', ui-serif, 'New York', Georgia, serif;
+  --sp-heading-font: 'Source Serif 4', 'Source Serif Pro', 'New York', ui-serif, Georgia, serif;
   --inline-title-font: var(--sp-heading-font);
   --inline-title-size: 1.9em;
   --inline-title-weight: 700;
@@ -561,8 +562,9 @@ body.is-printing .markdown-rendered {
 
 /* ── Markdown Rendering & Live Preview Typography ─────────────────────────── */
 .markdown-rendered,
-.markdown-source-view.mod-cm6 .cm-scroller {
-  font-family: var(--font-text-override, var(--font-text-theme));
+.markdown-source-view.mod-cm6 .cm-scroller,
+.markdown-source-view.mod-cm6 .cm-content {
+  font-family: var(--font-text-override, 'New York'), var(--font-text-theme);
   font-size: var(--font-text-size);
   line-height: var(--line-height-normal);
   -webkit-font-smoothing: subpixel-antialiased;
