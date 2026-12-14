@@ -920,6 +920,29 @@ body.is-printing .markdown-rendered {
   color: #4f495f !important;
 }
 
+/* Center Mermaid diagrams in Reading View, Live Preview, Popovers & Print */
+.markdown-rendered .mermaid,
+.markdown-source-view.mod-cm6 .cm-embed-block:has(.mermaid),
+.markdown-source-view.mod-cm6 .mermaid,
+.popover.hover-popover .mermaid,
+.print .mermaid {
+  display: block;
+  width: 100%;
+  text-align: center !important;
+  overflow-x: auto;
+}
+
+.markdown-rendered .mermaid svg,
+.markdown-source-view.mod-cm6 .mermaid svg,
+.popover.hover-popover .mermaid svg,
+.print .mermaid svg {
+  display: block !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 100%;
+  height: auto;
+}
+
 /* Mermaid Diagrams — Native Obsidian `pele` (--mermaid-* / --pele-*) + Classic SVG overrides */
 .theme-light .workspace-leaf-content[data-type="markdown"] .mermaid,
 .theme-light .popover.hover-popover .mermaid,
@@ -927,7 +950,7 @@ body.is-printing .markdown-rendered {
   background-color: transparent !important;
   border: none !important;
   padding: 6px 0 !important;
-  margin: 0.7em 0;
+  margin: 0.7em auto;
   color: #3d3544;
 
   --mermaid-background: #eee6dd;
