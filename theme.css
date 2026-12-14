@@ -649,6 +649,46 @@ body.is-printing .markdown-rendered {
   margin-bottom: 18px;
 }
 
+/* Collapse Properties by default in Reading & Editing views; click "Properties" to expand */
+.workspace-leaf-content[data-type="markdown"] .metadata-container:not(.is-collapsed):not(:focus-within) {
+  padding-bottom: 5px;
+  margin-bottom: 12px;
+}
+
+.workspace-leaf-content[data-type="markdown"] .metadata-container:not(.is-collapsed):not(:focus-within) .metadata-properties,
+.workspace-leaf-content[data-type="markdown"] .metadata-container:not(.is-collapsed):not(:focus-within) .metadata-add-button {
+  display: none !important;
+}
+
+.workspace-leaf-content[data-type="markdown"] .metadata-container.is-collapsed .metadata-properties {
+  display: flex !important;
+}
+
+.workspace-leaf-content[data-type="markdown"] .metadata-container.is-collapsed .metadata-property {
+  display: flex !important;
+}
+
+.workspace-leaf-content[data-type="markdown"] .metadata-container.is-collapsed .metadata-add-button {
+  display: inline-flex !important;
+}
+
+.workspace-leaf-content[data-type="markdown"] .metadata-container .metadata-properties-heading .collapse-indicator {
+  opacity: 0.72 !important;
+}
+
+.workspace-leaf-content[data-type="markdown"] .metadata-container:not(.is-collapsed):not(:focus-within) .metadata-properties-heading {
+  margin-bottom: 0 !important;
+  font-size: 13px;
+}
+
+.workspace-leaf-content[data-type="markdown"] .metadata-container:not(.is-collapsed):not(:focus-within) .metadata-properties-heading .collapse-indicator svg.svg-icon {
+  transform: rotate(-90deg) !important;
+}
+
+.workspace-leaf-content[data-type="markdown"] .metadata-container.is-collapsed .metadata-properties-heading .collapse-indicator svg.svg-icon {
+  transform: rotate(0deg) !important;
+}
+
 .theme-light .workspace-leaf-content[data-type="markdown"] .metadata-properties-heading,
 .theme-light .workspace-leaf-content[data-type="markdown"] .metadata-properties-title,
 .theme-light .workspace-leaf-content[data-type="markdown"] .metadata-property-key-input,
