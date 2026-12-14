@@ -200,8 +200,11 @@ body {
 .theme-light .workspace-ribbon,
 .theme-light .workspace-split.mod-left-split,
 .theme-light .workspace-split.mod-right-split,
+.theme-light .workspace-drawer,
 .theme-light .workspace-drawer.mod-left,
 .theme-light .workspace-drawer.mod-right,
+.theme-light .workspace-drawer.mod-primary,
+.theme-light .workspace-drawer.mod-secondary,
 .theme-light .workspace-tab-header-container,
 .theme-light .status-bar,
 .theme-light .mobile-navbar,
@@ -306,6 +309,66 @@ body {
   --pill-color: #ebe2d7;
   --pill-color-hover: #f5eee4;
   --pill-border-color: #423830;
+
+  --mobile-sidebar-background: #151311;
+  --modal-sidebar-background: #151311;
+  --raised-background: #201b17;
+  --blur-background: rgba(24, 21, 18, 0.94);
+  --blur-brightness: 0.96;
+  --raised-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --raised-mask-background: none;
+  --scroll-mask-small: linear-gradient(to bottom, rgba(21, 19, 17, 0) 0%, #151311 24px);
+  --shadow-xs: 0 1px 4px rgba(0, 0, 0, 0.35);
+  --shadow-s: 0 2px 10px rgba(0, 0, 0, 0.42);
+  --shadow-l: 0 8px 28px rgba(0, 0, 0, 0.55);
+}
+
+.theme-light .workspace-drawer,
+.theme-light .workspace-drawer-inner,
+.theme-light .workspace-drawer-header,
+.theme-light .workspace-drawer-ribbon,
+.theme-light .workspace-drawer-active-tab-container,
+.theme-light .workspace-drawer .nav-header,
+.theme-light .workspace-drawer .nav-buttons-container,
+.theme-light .workspace-drawer .view-header,
+.theme-light .mobile-navbar,
+.theme-light .mobile-toolbar {
+  background-color: #151311 !important;
+  color: #ebe2d7 !important;
+  border-color: #2c2620 !important;
+}
+
+.theme-light .workspace-drawer-backdrop {
+  background-color: rgba(8, 7, 6, 0.58) !important;
+}
+
+.theme-light .workspace-drawer .workspace-drawer-tab-option-item,
+.theme-light .mobile-navbar-action,
+.theme-light .mobile-toolbar-option {
+  background-color: #201b17;
+  color: #ebe2d7;
+}
+
+.theme-light .workspace-drawer::before,
+.theme-light .workspace-drawer::after,
+.theme-light .workspace-drawer-inner::before,
+.theme-light .workspace-drawer-inner::after,
+.theme-light .mobile-navbar-actions::before,
+.theme-light .mobile-navbar-actions::after {
+  box-shadow: none !important;
+}
+
+@media (max-width: 768px) {
+  .is-mobile .markdown-rendered,
+  .is-mobile .markdown-source-view.mod-cm6 .cm-scroller {
+    font-size: 16px;
+  }
+
+  .is-mobile .markdown-rendered pre,
+  .is-mobile .markdown-rendered table {
+    max-width: 100%;
+    overflow-x: auto;
+  }
 }
 
 .theme-light .titlebar,
