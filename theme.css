@@ -85,6 +85,7 @@ body {
   --background-modifier-border-hover: #c6b6a2;
   --background-modifier-border-focus: #2b5d7a;
   --background-modifier-form-field: #ebe3d6;
+  --background-modifier-form-field-hover: #e4dace;
   --background-modifier-cover: rgba(238, 230, 221, 0.85);
   --background-modifier-message: #24201c;
   --tooltip-background: #24201c;
@@ -241,6 +242,7 @@ body {
   --background-modifier-border-hover: #473d34;
   --background-modifier-border-focus: #c2854c;
   --background-modifier-form-field: #25201c;
+  --background-modifier-form-field-hover: #312a24;
   --background-modifier-form-field-highlighted: #312a24;
   --background-modifier-cover: rgba(10, 9, 8, 0.72);
   --background-modifier-message: #26211c;
@@ -424,7 +426,7 @@ body {
 
 .theme-light .modal-container :is(select.dropdown, select, .combobox-button, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"])),
 .theme-light :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split, .workspace-drawer, .prompt) :is(select.dropdown, select, .combobox-button, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"])) {
-  background-color: #29231e !important;
+  background: #29231e !important;
   color: #ebe2d7 !important;
   caret-color: #ebe2d7 !important;
   border-color: #473d34 !important;
@@ -432,7 +434,7 @@ body {
 
 .theme-light .modal-container :is(select.dropdown, select, .combobox-button, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"])):is(:hover, :focus, :focus-visible, :active),
 .theme-light :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split, .workspace-drawer, .prompt) :is(select.dropdown, select, .combobox-button, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"])):is(:hover, :focus, :focus-visible, :active) {
-  background-color: #312a24 !important;
+  background: #312a24 !important;
   color: #f7efe5 !important;
   caret-color: #e0a36b !important;
   border-color: #c2854c !important;
@@ -503,6 +505,7 @@ body.is-printing .markdown-rendered {
   --background-modifier-border-hover: #56493f;
   --background-modifier-border-focus: #e46558;
   --background-modifier-form-field: #362e27;
+  --background-modifier-form-field-hover: #40372f;
   --background-modifier-form-field-highlighted: #40372f;
 
   /* Soft sepia-parchment text (easy on the eyes, not bright white or yellow) */
