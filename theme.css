@@ -241,6 +241,7 @@ body {
   --background-modifier-border-hover: #473d34;
   --background-modifier-border-focus: #c2854c;
   --background-modifier-form-field: #25201c;
+  --background-modifier-form-field-highlighted: #312a24;
   --background-modifier-cover: rgba(10, 9, 8, 0.72);
   --background-modifier-message: #26211c;
 
@@ -421,15 +422,26 @@ body {
   color: #b0a293;
 }
 
-.theme-light .modal-container select.dropdown,
-.theme-light .modal-container select,
-.theme-light .modal-container .combobox-button,
-.theme-light .modal-container input[type="text"],
-.theme-light .modal-container input[type="search"],
-.theme-light .modal-container textarea {
+.theme-light .modal-container :is(select.dropdown, select, .combobox-button, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"])),
+.theme-light :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split, .workspace-drawer, .prompt) :is(select.dropdown, select, .combobox-button, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"])) {
   background-color: #29231e !important;
   color: #ebe2d7 !important;
+  caret-color: #ebe2d7 !important;
   border-color: #473d34 !important;
+}
+
+.theme-light .modal-container :is(select.dropdown, select, .combobox-button, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"])):is(:hover, :focus, :focus-visible, :active),
+.theme-light :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split, .workspace-drawer, .prompt) :is(select.dropdown, select, .combobox-button, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"])):is(:hover, :focus, :focus-visible, :active) {
+  background-color: #312a24 !important;
+  color: #f7efe5 !important;
+  caret-color: #e0a36b !important;
+  border-color: #c2854c !important;
+}
+
+.theme-light .modal-container :is(textarea, input)::placeholder,
+.theme-light :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split, .workspace-drawer, .prompt) :is(textarea, input)::placeholder {
+  color: #8c7e70 !important;
+  opacity: 1;
 }
 
 .theme-light .tooltip,
@@ -491,6 +503,7 @@ body.is-printing .markdown-rendered {
   --background-modifier-border-hover: #56493f;
   --background-modifier-border-focus: #e46558;
   --background-modifier-form-field: #362e27;
+  --background-modifier-form-field-highlighted: #40372f;
 
   /* Soft sepia-parchment text (easy on the eyes, not bright white or yellow) */
   --text-normal: #d8cbba;
