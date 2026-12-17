@@ -1004,11 +1004,10 @@ body.is-printing .markdown-rendered {
   --pele-border: #cbbba6;
 }
 
-.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg .node :is(rect, polygon, circle, ellipse, path),
-.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg :is(.basic.label-container, .label-container, .actor),
-.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid svg [class^="section-"] :is(rect, path),
-.print .mermaid svg .node :is(rect, polygon, circle, ellipse, path),
-.print .mermaid svg :is(.basic.label-container, .label-container) {
+.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid:not([data-colored="true"]) svg .node :is(rect, polygon, circle, ellipse, path),
+.theme-light .workspace-leaf-content[data-type="markdown"] .mermaid:not([data-colored="true"]) svg :is(.basic.label-container, .label-container, .actor),
+.print .mermaid:not([data-colored="true"]) svg .node :is(rect, polygon, circle, ellipse, path),
+.print .mermaid:not([data-colored="true"]) svg :is(.basic.label-container, .label-container) {
   fill: #ebe3d6 !important;
   stroke: #c4b49f !important;
   stroke-width: 1.25px !important;
