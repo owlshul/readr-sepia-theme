@@ -1189,35 +1189,49 @@ body {
   --sp-rf-10: 204, 166, 224; /* Powder Lilac */
 }
 
-.nav-files-container > div > .nav-folder:nth-child(10n + 2),
+/* Base fallback for non-alphanumeric root folders (never shifts on scroll) */
+.nav-files-container > div > .nav-folder {
+  --rf-rgb: var(--sp-rf-10);
+}
+
+/* Deterministic fixed colors by permanent [data-path] so Obsidian's virtual scroll never shifts folder colors */
+.nav-files-container > div > .nav-folder:has(> .nav-folder-title[data-path^="0" i], > .nav-folder-title[data-path^="d" i], > .nav-folder-title[data-path^="n" i], > .nav-folder-title[data-path^="x" i]),
 [data-type="bookmarks"] .tree-item:nth-child(10n + 2) { --rf-rgb: var(--sp-rf-1); }
 
-.nav-files-container > div > .nav-folder:nth-child(10n + 3),
+.nav-files-container > div > .nav-folder:has(> .nav-folder-title[data-path^="1" i], > .nav-folder-title[data-path^="e" i], > .nav-folder-title[data-path^="o" i], > .nav-folder-title[data-path^="m" i]),
 [data-type="bookmarks"] .tree-item:nth-child(10n + 3) { --rf-rgb: var(--sp-rf-2); }
 
-.nav-files-container > div > .nav-folder:nth-child(10n + 4),
+.nav-files-container > div > .nav-folder:has(> .nav-folder-title[data-path^="2" i], > .nav-folder-title[data-path^="3" i], > .nav-folder-title[data-path^="f" i], > .nav-folder-title[data-path^="p" i]),
 [data-type="bookmarks"] .tree-item:nth-child(10n + 4) { --rf-rgb: var(--sp-rf-3); }
 
-.nav-files-container > div > .nav-folder:nth-child(10n + 5),
+.nav-files-container > div > .nav-folder:has(> .nav-folder-title[data-path^="4" i], > .nav-folder-title[data-path^="g" i], > .nav-folder-title[data-path^="q" i], > .nav-folder-title[data-path^="z" i]),
 [data-type="bookmarks"] .tree-item:nth-child(10n + 5) { --rf-rgb: var(--sp-rf-4); }
 
-.nav-files-container > div > .nav-folder:nth-child(10n + 6),
+.nav-files-container > div > .nav-folder:has(> .nav-folder-title[data-path^="a" i], > .nav-folder-title[data-path^="5" i], > .nav-folder-title[data-path^="h" i], > .nav-folder-title[data-path^="r" i]),
 [data-type="bookmarks"] .tree-item:nth-child(10n + 6) { --rf-rgb: var(--sp-rf-5); }
 
-.nav-files-container > div > .nav-folder:nth-child(10n + 7),
+.nav-files-container > div > .nav-folder:has(> .nav-folder-title[data-path^="b" i], > .nav-folder-title[data-path^="6" i], > .nav-folder-title[data-path^="i" i], > .nav-folder-title[data-path^="s" i]),
 [data-type="bookmarks"] .tree-item:nth-child(10n + 7) { --rf-rgb: var(--sp-rf-6); }
 
-.nav-files-container > div > .nav-folder:nth-child(10n + 8),
+.nav-files-container > div > .nav-folder:has(> .nav-folder-title[data-path^="c" i], > .nav-folder-title[data-path^="7" i], > .nav-folder-title[data-path^="j" i], > .nav-folder-title[data-path^="y" i]),
 [data-type="bookmarks"] .tree-item:nth-child(10n + 8) { --rf-rgb: var(--sp-rf-7); }
 
-.nav-files-container > div > .nav-folder:nth-child(10n + 9),
+.nav-files-container > div > .nav-folder:has(> .nav-folder-title[data-path^="8" i], > .nav-folder-title[data-path^="k" i], > .nav-folder-title[data-path^="t" i]),
 [data-type="bookmarks"] .tree-item:nth-child(10n + 9) { --rf-rgb: var(--sp-rf-8); }
 
-.nav-files-container > div > .nav-folder:nth-child(10n + 10),
+.nav-files-container > div > .nav-folder:has(> .nav-folder-title[data-path^="9" i], > .nav-folder-title[data-path^="l" i], > .nav-folder-title[data-path^="u" i]),
 [data-type="bookmarks"] .tree-item:nth-child(10n + 10) { --rf-rgb: var(--sp-rf-9); }
 
-.nav-files-container > div > .nav-folder:nth-child(10n + 1),
+.nav-files-container > div > .nav-folder:has(> .nav-folder-title[data-path^="v" i], > .nav-folder-title[data-path^="w" i]),
 [data-type="bookmarks"] .tree-item:nth-child(10n + 1) { --rf-rgb: var(--sp-rf-10); }
+
+/* 2-char prefix disambiguation so same-letter sibling folders stay visually distinct */
+.nav-files-container > div > .nav-folder:has(> .nav-folder-title[data-path^="1." i], > .nav-folder-title[data-path^="pe" i]) { --rf-rgb: var(--sp-rf-1); }
+.nav-files-container > div > .nav-folder:has(> .nav-folder-title[data-path^="10" i], > .nav-folder-title[data-path^="ps" i]) { --rf-rgb: var(--sp-rf-4); }
+.nav-files-container > div > .nav-folder:has(> .nav-folder-title[data-path^="01" i], > .nav-folder-title[data-path^="to" i]) { --rf-rgb: var(--sp-rf-5); }
+.nav-files-container > div > .nav-folder:has(> .nav-folder-title[data-path^="02" i], > .nav-folder-title[data-path^="ta" i]) { --rf-rgb: var(--sp-rf-6); }
+.nav-files-container > div > .nav-folder:has(> .nav-folder-title[data-path^="cu" i]) { --rf-rgb: var(--sp-rf-8); }
+.nav-files-container > div > .nav-folder:has(> .nav-folder-title[data-path^="me" i]) { --rf-rgb: var(--sp-rf-9); }
 
 .nav-files-container .nav-folder-children .nav-folder {
   --rf-rgb: inherit;
