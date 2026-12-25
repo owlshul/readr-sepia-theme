@@ -1335,6 +1335,47 @@ body:not(.is-grabbing) .nav-files-container > div > .nav-file .nav-file-title:ho
   font-weight: 600;
 }
 
+/* Multi-selection (Shift/Cmd+Click) & keyboard focus highlights in File Explorer */
+.nav-files-container .tree-item-self.has-focus {
+  box-shadow: inset 0 0 0 1px rgba(255, 244, 228, 0.48);
+}
+
+.nav-files-container > div > .nav-folder > .nav-folder-title.is-selected,
+body:not(.is-grabbing) .nav-files-container > div > .nav-folder > .nav-folder-title.is-selected:hover {
+  background-color: rgba(var(--rf-rgb, 186, 155, 219), 1) !important;
+  box-shadow: inset 0 0 0 2px #fff7ec, 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+  filter: brightness(1.08);
+}
+
+.nav-folder-children .nav-folder > .nav-folder-title.is-selected,
+body:not(.is-grabbing) .nav-folder-children .nav-folder > .nav-folder-title.is-selected:hover {
+  background-color: rgba(var(--rf-rgb, 186, 155, 219), 0.42) !important;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 244, 228, 0.88) !important;
+  color: #ffffff !important;
+}
+
+.nav-folder-children .nav-folder > .nav-folder-title.is-selected .nav-folder-title-content,
+.nav-folder-children .nav-folder > .nav-folder-title.is-selected .collapse-icon svg.svg-icon {
+  color: #ffffff !important;
+  --icon-color: #ffffff;
+}
+
+.nav-files-container .nav-folder-children .nav-file-title.is-selected,
+body:not(.is-grabbing) .nav-files-container .nav-folder-children .nav-file-title.is-selected:hover {
+  background-color: rgba(var(--rf-rgb, 214, 154, 118), 0.36) !important;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 244, 228, 0.85) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+.nav-files-container > div > .nav-file .nav-file-title.is-selected,
+body:not(.is-grabbing) .nav-files-container > div > .nav-file .nav-file-title.is-selected:hover {
+  background-color: rgba(214, 154, 118, 0.3) !important;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 244, 228, 0.85) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
 /* Bookmarks & Right Sidebar Outline Connecting Guide Lines */
 [data-type="bookmarks"] .tree-item > .tree-item-self {
   border-radius: 6px;
