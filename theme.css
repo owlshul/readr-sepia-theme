@@ -785,6 +785,50 @@ body.is-printing .markdown-rendered {
   padding-bottom: 0;
 }
 
+/* MathJax / LaTeX Display & Inline Rendering (NotebookLM, ChatGPT, Academic Equations) */
+.markdown-rendered mjx-container,
+.markdown-source-view.mod-cm6 mjx-container {
+  color: inherit;
+}
+
+.markdown-rendered mjx-container mjx-utext,
+.markdown-source-view.mod-cm6 mjx-container mjx-utext {
+  font-family: var(--font-text-theme);
+}
+
+.markdown-rendered .math-block,
+.markdown-rendered mjx-container[display="true"],
+.markdown-source-view.mod-cm6 .cm-math.cm-math-block mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 9px 14px;
+  margin: 0.45em 0;
+  border-radius: 8px;
+  background-color: rgba(228, 218, 206, 0.52);
+  border: 1px solid #d9cdbd;
+  color: #4f495f;
+  font-size: 0.94em;
+  scrollbar-width: thin;
+}
+
+.theme-dark .markdown-rendered .math-block,
+.theme-dark .markdown-rendered mjx-container[display="true"],
+.theme-dark .markdown-source-view.mod-cm6 .cm-math.cm-math-block mjx-container[display="true"] {
+  background-color: rgba(54, 46, 39, 0.62);
+  border-color: #463b32;
+  color: #d8cbba;
+}
+
+.markdown-rendered .math-block > mjx-container[display="true"] {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+}
+
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-list-line {
   line-height: 1.44;
   padding-top: 0.06em;
@@ -1682,5 +1726,17 @@ body.print,
   .print mark {
     background-color: rgba(240, 198, 90, 0.45) !important;
     color: #402e1c !important;
+  }
+
+  .print .math-block,
+  .print mjx-container[display="true"] {
+    background-color: rgba(228, 218, 206, 0.55) !important;
+    border: 1px solid #d9cdbd !important;
+    color: #4f495f !important;
+    padding: 8px 12px !important;
+    border-radius: 8px !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    font-size: 0.84em !important;
   }
 }
