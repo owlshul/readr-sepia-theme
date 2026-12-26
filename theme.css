@@ -810,7 +810,17 @@ body.is-printing .markdown-rendered {
   border: 1px solid #d9cdbd;
   color: #4f495f;
   font-size: 0.94em;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.markdown-rendered .math-block::-webkit-scrollbar,
+.markdown-rendered mjx-container[display="true"]::-webkit-scrollbar,
+.markdown-source-view.mod-cm6 .cm-math.cm-math-block::-webkit-scrollbar,
+.markdown-source-view.mod-cm6 .cm-math.cm-math-block mjx-container[display="true"]::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .theme-dark .markdown-rendered .math-block,
@@ -826,7 +836,6 @@ body.is-printing .markdown-rendered {
   border: none !important;
   padding: 0 !important;
   margin: 0 !important;
-}
 }
 
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-list-line {
