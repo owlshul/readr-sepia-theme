@@ -620,21 +620,21 @@ body.is-printing .markdown-rendered {
   font-size: 1.68em;
   font-weight: 700;
   color: var(--h1-color);
-  background-color: #d9c6b0;
+  background-color: #fcf8f2;
   padding: 6px 12px;
   border-radius: 7px;
 }
 .markdown-rendered h2 {
   font-size: 1.32em;
   color: var(--h2-color);
-  background-color: #e2d3c1;
+  background-color: #f6efe6;
   padding: 4px 10px;
   border-radius: 6px;
 }
 .markdown-rendered h3 {
   font-size: 1.15em;
   color: var(--h3-color);
-  background-color: #e8ddd0;
+  background-color: #f2ebe1;
   padding: 3px 9px;
   border-radius: 5px;
 }
@@ -658,7 +658,7 @@ body.is-printing .markdown-rendered {
   font-size: 1.68em;
   font-weight: 700;
   color: var(--h1-color);
-  background-color: #d9c6b0;
+  background-color: #fcf8f2;
   padding: 6px 12px !important;
   margin-top: 0.9em !important;
   margin-bottom: 0.25em !important;
@@ -667,7 +667,7 @@ body.is-printing .markdown-rendered {
 .markdown-source-view.mod-cm6 .HyperMD-header-2 {
   font-size: 1.32em;
   color: var(--h2-color);
-  background-color: #e2d3c1;
+  background-color: #f6efe6;
   padding: 4px 10px !important;
   margin-top: 0.75em !important;
   margin-bottom: 0.22em !important;
@@ -676,7 +676,7 @@ body.is-printing .markdown-rendered {
 .markdown-source-view.mod-cm6 .HyperMD-header-3 {
   font-size: 1.15em;
   color: var(--h3-color);
-  background-color: #e8ddd0;
+  background-color: #f2ebe1;
   padding: 3px 9px !important;
   margin-top: 0.6em !important;
   margin-bottom: 0.18em !important;
