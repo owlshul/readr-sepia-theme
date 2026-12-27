@@ -620,11 +620,24 @@ body.is-printing .markdown-rendered {
   font-size: 1.68em;
   font-weight: 700;
   color: var(--h1-color);
-  border-bottom: 1px solid color-mix(in srgb, currentColor 38%, transparent);
-  padding-bottom: 4px;
+  background-color: rgba(217, 205, 189, 0.52);
+  padding: 6px 12px;
+  border-radius: 7px;
 }
-.markdown-rendered h2 { font-size: 1.32em; color: var(--h2-color); }
-.markdown-rendered h3 { font-size: 1.15em; color: var(--h3-color); }
+.markdown-rendered h2 {
+  font-size: 1.32em;
+  color: var(--h2-color);
+  background-color: rgba(228, 218, 206, 0.56);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.markdown-rendered h3 {
+  font-size: 1.15em;
+  color: var(--h3-color);
+  background-color: rgba(235, 227, 214, 0.45);
+  padding: 2px 8px;
+  border-radius: 5px;
+}
 .markdown-rendered h4 { font-size: 1.04em; color: var(--h4-color); }
 .markdown-rendered h5 { font-size: 0.96em; color: var(--h5-color); }
 .markdown-rendered h6 { font-size: 0.90em; color: var(--h6-color); }
@@ -644,14 +657,40 @@ body.is-printing .markdown-rendered {
   font-size: 1.68em;
   font-weight: 700;
   color: var(--h1-color);
-  border-bottom: 1px solid color-mix(in srgb, currentColor 38%, transparent);
-  padding-bottom: 4px;
+  background-color: rgba(217, 205, 189, 0.52);
+  padding: 6px 12px !important;
+  border-radius: 7px;
 }
-.markdown-source-view.mod-cm6 .HyperMD-header-2 { font-size: 1.32em; color: var(--h2-color); }
-.markdown-source-view.mod-cm6 .HyperMD-header-3 { font-size: 1.15em; color: var(--h3-color); }
+.markdown-source-view.mod-cm6 .HyperMD-header-2 {
+  font-size: 1.32em;
+  color: var(--h2-color);
+  background-color: rgba(228, 218, 206, 0.56);
+  padding: 4px 10px !important;
+  border-radius: 6px;
+}
+.markdown-source-view.mod-cm6 .HyperMD-header-3 {
+  font-size: 1.15em;
+  color: var(--h3-color);
+  background-color: rgba(235, 227, 214, 0.45);
+  padding: 2px 8px !important;
+  border-radius: 5px;
+}
 .markdown-source-view.mod-cm6 .HyperMD-header-4 { font-size: 1.04em; color: var(--h4-color); }
 .markdown-source-view.mod-cm6 .HyperMD-header-5 { font-size: 0.96em; color: var(--h5-color); }
 .markdown-source-view.mod-cm6 .HyperMD-header-6 { font-size: 0.90em; color: var(--h6-color); }
+
+.theme-dark .markdown-rendered h1,
+.theme-dark .markdown-source-view.mod-cm6 .HyperMD-header-1 {
+  background-color: rgba(86, 73, 63, 0.55);
+}
+.theme-dark .markdown-rendered h2,
+.theme-dark .markdown-source-view.mod-cm6 .HyperMD-header-2 {
+  background-color: rgba(66, 56, 48, 0.48);
+}
+.theme-dark .markdown-rendered h3,
+.theme-dark .markdown-source-view.mod-cm6 .HyperMD-header-3 {
+  background-color: rgba(54, 46, 39, 0.36);
+}
 
 /* Properties block — force full Light Soft Paper styling in Reading & Editing views */
 .theme-light .workspace-leaf-content[data-type="markdown"] .metadata-container,
