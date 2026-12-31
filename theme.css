@@ -994,10 +994,10 @@ body.is-printing .markdown-rendered {
   border-left: 1px solid #d9cdbd !important;
   border-radius: 10px;
   padding: 0;
-  margin: 0.8em 0;
+  margin: 0.7em 0;
   color: #4f495f;
-  box-shadow: 0 1px 3px rgba(64, 46, 28, 0.04);
-  overflow: hidden;
+  --callout-padding: 0;
+  --callout-content-padding: 0 14px;
 }
 
 .theme-light .workspace-leaf-content[data-type="markdown"] .callout > .callout-title,
@@ -1008,6 +1008,13 @@ body.is-printing .markdown-rendered {
   font-family: var(--font-interface-theme);
   font-weight: 650;
   border-bottom: 1px solid rgba(180, 162, 138, 0.28);
+  border-radius: 9px 9px 0 0;
+}
+
+.theme-light .workspace-leaf-content[data-type="markdown"] .callout.is-collapsed > .callout-title,
+.theme-light .popover.hover-popover .callout.is-collapsed > .callout-title {
+  border-bottom-color: transparent;
+  border-radius: 9px;
 }
 
 .theme-light .workspace-leaf-content[data-type="markdown"] .callout[data-callout="abstract"] > .callout-title,
@@ -1027,9 +1034,21 @@ body.is-printing .markdown-rendered {
 
 .theme-light .workspace-leaf-content[data-type="markdown"] .callout > .callout-content,
 .theme-light .popover.hover-popover .callout > .callout-content {
-  padding: 10px 14px;
+  padding: 0 14px;
   color: #4f495f !important;
   background-color: transparent !important;
+}
+
+.theme-light .workspace-leaf-content[data-type="markdown"] .callout > .callout-content > :first-child,
+.theme-light .workspace-leaf-content[data-type="markdown"] .callout > .callout-content > p:empty:first-child + *,
+.theme-light .popover.hover-popover .callout > .callout-content > :first-child,
+.theme-light .popover.hover-popover .callout > .callout-content > p:empty:first-child + * {
+  margin-top: 10px;
+}
+
+.theme-light .workspace-leaf-content[data-type="markdown"] .callout > .callout-content > :last-child,
+.theme-light .popover.hover-popover .callout > .callout-content > :last-child {
+  margin-bottom: 10px;
 }
 
 .theme-light .workspace-leaf-content[data-type="markdown"] .callout > .callout-content p,
