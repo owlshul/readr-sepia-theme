@@ -1039,6 +1039,23 @@ body.is-printing .markdown-rendered {
   background-color: transparent !important;
 }
 
+/* Disable Obsidian's jerky 100ms height-reflow callout animation so large nested callouts open/close instantaneously without jitter */
+.workspace-leaf-content[data-type="markdown"] .callout.is-collapsed > .callout-content,
+.popover.hover-popover .callout.is-collapsed > .callout-content {
+  display: none !important;
+}
+
+.workspace-leaf-content[data-type="markdown"] .callout:not(.is-collapsed) > .callout-content,
+.popover.hover-popover .callout:not(.is-collapsed) > .callout-content {
+  height: auto !important;
+  min-height: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  overflow-y: visible !important;
+}
+
 .theme-light .workspace-leaf-content[data-type="markdown"] .callout > .callout-content > :first-child,
 .theme-light .workspace-leaf-content[data-type="markdown"] .callout > .callout-content > p:empty:first-child + *,
 .theme-light .popover.hover-popover .callout > .callout-content > :first-child,
